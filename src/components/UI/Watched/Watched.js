@@ -1,6 +1,3 @@
-// ./components/UI/Watched/Watched.js
-
-import React from 'react';
-import { Watch } from "scrollmonitor-react";
- 
-export default Watch(() => <span></span> );
+// Deprecated: scrollmonitor-react removed
+// Use IntersectionObserver in parent for loadMore
+export default () => null;

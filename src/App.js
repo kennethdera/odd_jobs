@@ -1,16 +1,16 @@
-// ./App.js
-
-import React, { Component } from 'react';
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout/Layout';
 import Tasks from './containers/Tasks/Tasks';
-import { Route } from 'react-router-dom';
 
-class App extends Component {
-  render() {
-    return (<Layout>
-              <Route path="/:taskId?" component={Tasks} />              
-            </Layout>);
-  }
-}
+const App = () => {
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/:taskId?" element={<Tasks />} />
+      </Routes>
+    </Layout>
+  );
+};
 
 export default App;

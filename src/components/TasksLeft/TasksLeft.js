@@ -1,34 +1,44 @@
-// ./components/TasksLeft/TasksLeft.js
-
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import TaskCard from "./TaskCard/TaskCard";
-import Grid from '@material-ui/core/Grid';
+import { Grid } from '@mui/material';
 import Spinner from '../UI/Spinner/Spinner';
 
-import { ScrollContainer } from "scrollmonitor-react";
-import Watched from "../UI/Watched/Watched";
+const TasksLeft = ({ tasks, visible, width, loadMore }) => {
+  const ref = useRef();
 
-const TasksLeft = ({ tasks, visible, width, scrollContainer, loadMore }) => {
-    let taskCards = null;
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        loadMore();
+      }
+    }, { threshold: 1 });
+
+    const currentRef = ref.current;
+    if (currentRef) observer.observe(currentRef);
+
+    return () => {
+      if (currentRef) observer.unobserve(currentRef);
+    };
+  }, [loadMore]);
+
+  let taskCards = null;
     
-    if (tasks) {
-        taskCards = tasks.map(([id, task]) => {
-                task.id = id;
-                return <TaskCard key={id} task={task} />
-        })
-        
-        taskCards.splice(-2,0,<Watched 
-            key={'watched'}
-            scrollContainer={scrollContainer}
-            fullyEnterViewport={loadMore}
-        />)
-    }
+  if (tasks) {
+    taskCards = tasks.map(([id, task]) => {
+      task.id = id;
+      return <TaskCard key={id} task={task} />
+    });
+    
+    taskCards.splice(-2, 0, <div key="watched" ref={ref} />);
+  }
 
-    const display = visible ? {} : { display: 'none' } 
+  const display = visible ? {} : { display: 'none' };
 
-    return (<Grid item xs={width} className="i-scroll tlc-width" style={display}>
-        {taskCards || <Spinner /> }
-    </Grid> );
-}
- 
-export default ScrollContainer(TasksLeft);
+  return (
+    <Grid item xs={width} className="i-scroll tlc-width" style={display}>
+      {taskCards || <Spinner /> }
+    </Grid>
+  );
+};
+
+export default TasksLeft;
