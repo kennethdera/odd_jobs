@@ -3,3 +3,7 @@ djangorestframework==3.14.0
 django-cors-headers==4.3.1
 django-filter==23.5
 faker==20.1.0
+djangorestframework-simplejwt==5.3.1
+dj-rest-auth[with_social]
+django-allauth==65.0.1
+Pillow==11.1.0

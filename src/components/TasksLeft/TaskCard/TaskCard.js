@@ -12,7 +12,13 @@ const StyledCard = styled(Card, {
   shouldForwardProp: (prop) => prop !== 'status',
 })(({ status }) => ({
   borderLeft: "3px solid",
-  margin: '10px 0',
+  margin: '8px 0',
+  height: '100%',
+  transition: 'box-shadow 0.2s, transform 0.2s',
+  '&:hover': {
+    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+    transform: 'translateY(-2px)',
+  },
   [`&.${TASK_STATUS.ASSIGNED}`]: {
     borderLeftColor: '#f4be36',
     '& .bottomRow .status': {
@@ -48,7 +54,15 @@ const StyledCard = styled(Card, {
 
 const TaskCard = ({ task }) => {
   return (
-    <NavLink to={'/' + task.id} style={{ textDecoration: 'none' }}>
+    <NavLink 
+to={'/tasks/' + task.id}
+      style={{ textDecoration: 'none' }}
+      activeStyle={{
+        backgroundColor: '#f5f5f5',
+        borderRadius: '4px',
+        boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+      }}
+    >
       <StyledCard className={task.status}>
         <CardContent>
           <div className="heading">
